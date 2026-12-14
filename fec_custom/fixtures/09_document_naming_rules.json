@@ -1,0 +1,60 @@
+[
+ {
+  "conditions": [
+   {
+    "condition": "=",
+    "doctype": "Document Naming Rule Condition",
+    "field": "is_return",
+    "name": "dha6c44a0r",
+    "value": "1"
+   }
+  ],
+  "counter": 4,
+  "disabled": 0,
+  "doctype": "Document Naming Rule",
+  "document_type": "Sales Invoice",
+  "name": "dha6f95kok",
+  "prefix": "CN-.",
+  "prefix_digits": 6,
+  "priority": 0
+ },
+ {
+  "conditions": [
+   {
+    "condition": "=",
+    "doctype": "Document Naming Rule Condition",
+    "field": "is_return",
+    "name": "dggtoi5cdf",
+    "value": "0"
+   }
+  ],
+  "counter": 110132,
+  "disabled": 0,
+  "doctype": "Document Naming Rule",
+  "document_type": "Sales Invoice",
+  "name": "pa886tbgo6",
+  "prefix": "0",
+  "prefix_digits": 6,
+  "priority": 0
+ },
+ {
+  "counter": 13,
+  "disabled": 0,
+  "doctype": "Document Naming Rule",
+  "document_type": "Sales Order",
+  "name": "pb88qlmc0j",
+  "prefix": "EST",
+  "prefix_digits": 6,
+  "priority": 0
+ },
+ {
+  "counter": 22,
+  "disabled": 0,
+  "doctype": "Document Naming Rule",
+  "document_type": "Customer",
+  "name": "pcj42tt11f",
+  "prefix": ".",
+  "prefix_digits": 6,
+  "priority": 0
+ }
+]

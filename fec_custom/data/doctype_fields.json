@@ -1,0 +1,60 @@
+[
+ {
+  "dt": "Company",
+  "fieldname": "company_cr",
+  "label": "Company CR",
+  "fieldtype": "Data",
+  "insert_after": "phone_no"
+ },
+ {
+  "dt": "Sales Invoice",
+  "fieldname": "customer_reference",
+  "label": "Customer Reference",
+  "fieldtype": "Data",
+  "insert_after": "customer_name"
+ },
+ {
+  "dt": "Sales Invoice",
+  "fieldname": "company_cr",
+  "label": "Company CR",
+  "fieldtype": "Data",
+  "insert_after": "company_tax_id",
+  "fetch_from": "company.company_cr"
+ },
+ {
+  "dt": "Sales Invoice",
+  "fieldname": "fec_reference_no",
+  "label": "FEC Reference No",
+  "fieldtype": "Data",
+  "insert_after": "company_cr"
+ },
+ {
+  "dt": "Sales Invoice",
+  "fieldname": "delivery_date",
+  "label": "Delivery Date",
+  "fieldtype": "Date",
+  "insert_after": "due_date"
+ },
+ {
+  "dt": "Sales Order",
+  "fieldname": "customer_reference",
+  "label": "Customer Reference",
+  "fieldtype": "Data",
+  "insert_after": "customer_name"
+ },
+ {
+  "dt": "Sales Order",
+  "fieldname": "company_cr",
+  "label": "Company CR",
+  "fieldtype": "Data",
+  "insert_after": "company",
+  "fetch_from": "company.company_cr"
+ },
+ {
+  "dt": "Sales Order",
+  "fieldname": "fec_ref_no",
+  "label": "FEC Reference No",
+  "fieldtype": "Data",
+  "insert_after": "company_cr"
+ }
+]
