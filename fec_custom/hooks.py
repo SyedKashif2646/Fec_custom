@@ -16,6 +16,13 @@ after_install = "fec_custom.setup.after_install"
 after_migrate = "fec_custom.setup.after_migrate"
 
 # ---------------------------------------------------------------------------
+# Overrides (behaviour changes that live made directly in core Python files)
+# ---------------------------------------------------------------------------
+override_doctype_class = {
+    "Sales Order": "fec_custom.overrides.sales_order.SalesOrder",
+}
+
+# ---------------------------------------------------------------------------
 # Fixtures (site level customisations exported from the live site)
 # ---------------------------------------------------------------------------
 fixtures = [
