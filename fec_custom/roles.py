@@ -1,7 +1,13 @@
 """Roles that the FEC customisations depend on.
 
-The live site has one site-created role, `Proforma Invoice Creator`, used by
-both workflows and by the custom DocPerms. Standard ERPNext roles are skipped.
+The live site has two site-created roles, both created on 2025-02-06 and used
+by the workflows, custom DocPerms and Custom Fields:
+
+* `Proforma Invoice Creator`
+* `Financial Manager`
+
+Standard ERPNext roles are skipped. `ensure_roles` runs on after_install and
+after_migrate and only creates a role when it does not exist yet.
 """
 
 from __future__ import annotations
@@ -10,6 +16,7 @@ import frappe
 
 CUSTOM_ROLES = [
     {"role_name": "Proforma Invoice Creator", "desk_access": 1},
+    {"role_name": "Financial Manager", "desk_access": 1},
 ]
 
 

@@ -899,6 +899,17 @@
   "doc_type": "Sales Invoice",
   "doctype": "Property Setter",
   "doctype_or_field": "DocField",
+  "field_name": "only_include_allocated_payments",
+  "module": "FEC Custom",
+  "name": "Sales Invoice-only_include_allocated_payments-default",
+  "property": "default",
+  "property_type": "Text",
+  "value": "0"
+ },
+ {
+  "doc_type": "Sales Invoice",
+  "doctype": "Property Setter",
+  "doctype_or_field": "DocField",
   "field_name": "payment_schedule",
   "module": "FEC Custom",
   "name": "Sales Invoice-payment_schedule-print_hide",
