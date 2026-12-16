@@ -46,9 +46,14 @@ def _load_fields() -> dict[str, list[dict]]:
 
 
 def _options_available(field: dict) -> bool:
-    """Version gate: a Link/Table must point at an installed DocType."""
+    """Version gate: a Link/Table must point at an installed, loadable DocType.
+
+    Checking the controller module as well (not only the DocType row) avoids
+    creating fields that reference stale doctypes left over from another
+    ksa_compliance version.
+    """
     if field.get("fieldtype") in LINK_TYPES:
-        return compat.has_doctype(field.get("options"))
+        return compat.is_doctype_loadable(field.get("options"))
     return True
 
 

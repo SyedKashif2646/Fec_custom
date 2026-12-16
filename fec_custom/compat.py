@@ -47,6 +47,27 @@ def has_doctype(doctype: str | None) -> bool:
     return bool(doctype and frappe.db.exists("DocType", doctype))
 
 
+def is_doctype_loadable(doctype: str | None) -> bool:
+    """True when the DocType exists AND its controller module can be imported.
+
+    A DocType row can survive in the database after another app version is
+    uninstalled/downgraded (e.g. KSA Compliance 0.63 -> 0.41.2). Referencing
+    such a DocType (Table/Link field, new doc template) raises ImportError at
+    runtime, so feature gates must check this, not just `tabDocType` presence.
+    """
+    if not has_doctype(doctype):
+        return False
+    try:
+        try:
+            from frappe.model.document import get_controller  # v15 / v16
+        except ImportError:
+            from frappe.model.base_document import get_controller  # v14
+        get_controller(doctype)
+        return True
+    except Exception:
+        return False
+
+
 def has_field(doctype: str | None, fieldname: str | None) -> bool:
     """True when the doctype is installed and exposes the field (standard or custom)."""
     if not (doctype and fieldname) or not has_doctype(doctype):
