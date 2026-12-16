@@ -17,6 +17,8 @@ import os
 
 import frappe
 
+from fec_custom import compat
+
 MODULE = "FEC Custom"
 DATA_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "custom_fields.json")
 # Fields that are not Custom Fields on the source site: they were added to the
@@ -46,7 +48,7 @@ def _load_fields() -> dict[str, list[dict]]:
 def _options_available(field: dict) -> bool:
     """Version gate: a Link/Table must point at an installed DocType."""
     if field.get("fieldtype") in LINK_TYPES:
-        return bool(frappe.db.exists("DocType", field.get("options")))
+        return compat.has_doctype(field.get("options"))
     return True
 
 
@@ -63,7 +65,7 @@ def _field_values(field: dict) -> dict:
 def make_custom_fields(verbose: bool = True) -> dict[str, int]:
     stats = {"created": 0, "updated": 0, "skipped": 0}
     for dt, fields in _load_fields().items():
-        if not frappe.db.exists("DocType", dt):
+        if not compat.has_doctype(dt):
             stats["skipped"] += len(fields)
             if verbose:
                 print(f"fec_custom: skipping {dt} (doctype not installed)")
@@ -113,7 +115,7 @@ def missing_custom_fields() -> list[str]:
     """Used by tests / `bench execute` to verify parity with the source site."""
     missing = []
     for dt, fields in _load_fields().items():
-        if not frappe.db.exists("DocType", dt):
+        if not compat.has_doctype(dt):
             missing.append(f"{dt} (doctype missing)")
             continue
         for field in fields:

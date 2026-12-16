@@ -9,6 +9,10 @@ commented out:
 
 They are disabled here via `override_doctype_class` so core ERPNext files stay
 untouched. Everything else in both methods is the stock behaviour.
+
+Compatible with ERPNext v14, v15 and v16: both stock methods are identical in
+all three versions except for the single-value getter, which is resolved
+through `fec_custom.compat.get_single_value`.
 """
 
 from __future__ import annotations
@@ -20,6 +24,8 @@ from frappe.utils import cint, get_link_to_form, getdate
 from erpnext.selling.doctype.sales_order.sales_order import (
     SalesOrder as ERPNextSalesOrder,
 )
+
+from fec_custom import compat
 
 
 class SalesOrder(ERPNextSalesOrder):
@@ -34,7 +40,7 @@ class SalesOrder(ERPNextSalesOrder):
             )
             if so and so[0][0]:
                 if cint(
-                    frappe.db.get_single_value(
+                    compat.get_single_value(
                         "Selling Settings", "allow_against_multiple_purchase_orders"
                     )
                 ):
