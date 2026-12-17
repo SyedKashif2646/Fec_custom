@@ -9,6 +9,7 @@ import frappe
 
 from fec_custom import compat
 from fec_custom.custom_fields import MODULE, make_custom_fields
+from fec_custom.naming_rules import sync_document_naming_rules
 from fec_custom.roles import ensure_roles
 
 FIXTURES_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fixtures")
@@ -42,6 +43,7 @@ def apply_customisations():
     make_custom_fields()
     retag_customisations()
     ensure_roles()
+    sync_document_naming_rules()
     ensure_docperm_doctypes()
 
 

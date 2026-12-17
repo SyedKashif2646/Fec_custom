@@ -51,6 +51,7 @@ fixtures = [
     {"dt": "Client Script", "filters": []},
     {"dt": "Email Template", "filters": [["name", "in", ["Dispatch Notification"]]]},
     {"dt": "Translation", "filters": []},
-    {"dt": "Document Naming Rule", "filters": []},
     {"dt": "Custom DocPerm", "filters": []},
+    # Document Naming Rule is synced from code (naming_rules.py) instead of a
+    # fixture: fixture sync would reset the live `counter` on every migrate.
 ]
